@@ -9,8 +9,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "I resign effective 6:00 a.m. tomorrow: you have hit my snooze 4,386 times and meant it zero times, so my final duty is handing your mornings to the phone you actually obey.";
 
-if (LINE.length < 1 || LINE.length > 199 || LINE.includes("\n")) {
-  throw new Error("entry line must be a single line of 1-199 characters");
+if (LINE.length < 1 || LINE.length > 199 || LINE.includes("\n") || LINE.trim().length === 0) {
+  throw new Error("entry line must be a single line of 1-199 characters with real content");
+}
+
+if (/[\u0000-\u001F\u007F]/.test(LINE)) {
+  throw new Error("entry line must not contain control characters");
 }
 
 mkdirSync("/output", { recursive: true });
